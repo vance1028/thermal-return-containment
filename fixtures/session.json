@@ -1,0 +1,213 @@
+{
+  "parameters": {
+    "probe": {
+      "one": 1,
+      "slot": [
+        17,
+        47
+      ],
+      "stabilize": 4,
+      "forA": 16,
+      "forB": 17
+    },
+    "rules": {
+      "depthDelay": [
+        2,
+        6
+      ],
+      "continuous": 15,
+      "syntheticBand": [
+        19,
+        23
+      ]
+    },
+    "tickets": {
+      "A": {
+        "held": "qA",
+        "latest": 57
+      },
+      "B": {
+        "held": "qB",
+        "preferredBy": 43,
+        "latest": 60
+      }
+    },
+    "already": {
+      "independentBox": "Z3"
+    },
+    "checks": {
+      "viewAt": 41,
+      "aMin": [
+        19,
+        23
+      ],
+      "bMin": [
+        19,
+        23
+      ],
+      "upperDelay": 6,
+      "validNewMin": 15
+    },
+    "physical": {
+      "bin": "A",
+      "locationBefore": "east-4",
+      "stationB": "west-3",
+      "transferWindow": [
+        17,
+        47
+      ]
+    }
+  },
+  "devices": [
+    {
+      "id": "inside",
+      "mode": "line",
+      "boot": 2,
+      "history": 5,
+      "receipts": 1
+    },
+    {
+      "id": "outside",
+      "mode": "binary",
+      "boot": 3,
+      "history": 6,
+      "receipts": 2
+    },
+    {
+      "id": "rack",
+      "mode": "udp",
+      "boot": 4,
+      "history": 7,
+      "receipts": 3
+    },
+    {
+      "id": "receiver",
+      "mode": "line",
+      "boot": 5,
+      "history": 5,
+      "receipts": 1
+    },
+    {
+      "id": "inspection",
+      "mode": "binary",
+      "boot": 6,
+      "history": 6,
+      "receipts": 2
+    }
+  ],
+  "events": [
+    [
+      2,
+      "inside",
+      "thermal",
+      {
+        "probe": "p1",
+        "box": "A",
+        "boot": 5,
+        "through": [
+          0,
+          7
+        ],
+        "lo": 18,
+        "hi": 22,
+        "kind": "inside"
+      }
+    ],
+    [
+      8,
+      "outside",
+      "thermal",
+      {
+        "probe": "shell",
+        "box": "A",
+        "boot": 2,
+        "through": [
+          2,
+          8
+        ],
+        "lo": 20,
+        "hi": 21,
+        "kind": "outside"
+      }
+    ],
+    [
+      11,
+      "rack",
+      "place",
+      {
+        "box": "A",
+        "cell": "east-4",
+        "readAt": 11,
+        "done": true
+      }
+    ],
+    [
+      14,
+      "inspection",
+      "seat",
+      {
+        "probe": "mobile",
+        "box": "B",
+        "depth": "inside",
+        "insertedAt": 14,
+        "settled": false
+      }
+    ],
+    [
+      18,
+      "receiver",
+      "transfer",
+      {
+        "box": "Z3",
+        "ticket": "prior",
+        "holder": "south",
+        "phase": "received"
+      }
+    ],
+    [
+      22,
+      "outside",
+      "thermal",
+      {
+        "probe": "shell",
+        "box": "A",
+        "boot": 2,
+        "through": [
+          9,
+          12
+        ],
+        "lo": 20,
+        "hi": 24,
+        "kind": "outside"
+      }
+    ],
+    [
+      28,
+      "rack",
+      "place",
+      {
+        "box": "B",
+        "cell": "west-3",
+        "readAt": 28,
+        "done": true
+      }
+    ],
+    [
+      32,
+      "inside",
+      "thermal",
+      {
+        "probe": "p1",
+        "box": "A",
+        "boot": 5,
+        "through": [
+          7,
+          11
+        ],
+        "lo": 20,
+        "hi": 22,
+        "kind": "late-inside"
+      }
+    ]
+  ]
+}
